@@ -52,7 +52,7 @@ export const login = async (req, res) => {
       message: "login successfull",
       token,
       user: {
-        id: user.rows[0].user_id,
+        user_id: user.rows[0].user_id,
         name: user.rows[0].name,
         email: user.rows[0].email,
         phone: user.rows[0].phone,

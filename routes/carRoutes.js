@@ -4,7 +4,7 @@ import express from "express";
 import pool from "../db/db.js"; // <--- 1. MUST IMPORT THIS TO FIX 500 ERROR
 // import upload from "../middlerware/upload.js";
 
-import { addCar, getCars } from "../controllers/carsController.js";
+import { addCar, getCars, searchCars } from "../controllers/carsController.js";
 import { updateCar, deleteCar } from "../controllers/manageCar.js";
 import { getRecommendations } from "../controllers/recommendationController.js";
 import { upload } from "../middlerware/cloudinaryConfig.js";
@@ -13,6 +13,7 @@ const router = express.Router();
 // --- 2. COLLECTION ROUTES ---
 router.post("/", upload.single("image"), addCar);
 router.get("/", getCars); // This handles fetching all cars
+router.get("/search/query", searchCars); // Search route (MUST be before /:id)
 
 // --- 3. INDIVIDUAL CAR ROUTES ---
 
