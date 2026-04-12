@@ -3,7 +3,6 @@ import { CloudinaryStorage } from 'multer-storage-cloudinary';
 import multer from 'multer';
 import dotenv from 'dotenv';
 
-// 1. You MUST call this here to ensure the middleware can see your keys!
 dotenv.config(); 
 
 cloudinary.config({

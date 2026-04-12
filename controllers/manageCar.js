@@ -1,21 +1,11 @@
 
 import pool from "../db/db.js";
-import { v2 as cloudinary } from 'cloudinary'; // Import to handle cloud deletion if needed
+import { v2 as cloudinary } from 'cloudinary'; 
 
 // 1. Delete Car Logic
 export const deleteCar = async (req, res) => {
   try {
     const { id } = req.params;
-
-    // Optional: If you want to delete the image from Cloudinary too:
-    /*
-    const carData = await pool.query("SELECT image FROM cars WHERE car_id = $1", [id]);
-    if (carData.rows.length > 0 && carData.rows[0].image) {
-       // Extract public_id from the URL to delete from Cloudinary
-       const publicId = carData.rows[0].image.split('/').pop().split('.')[0];
-       await cloudinary.uploader.destroy(`cargo_fleet/${publicId}`);
-    }
-    */
 
     // Use car_id for the deletion query
     await pool.query("DELETE FROM cars WHERE car_id = $1", [id]);

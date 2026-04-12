@@ -53,10 +53,11 @@ export const login = async (req, res) => {
       token,
       user: {
         user_id: user.rows[0].user_id,
+        id: user.rows[0].user_id,
         name: user.rows[0].name,
         email: user.rows[0].email,
         phone: user.rows[0].phone,
-         role: user.rows[0].role, 
+        role: user.rows[0].role,
       },
     });
   } catch (err) {
